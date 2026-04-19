@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(#1a1a1a, #2a2a2a);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff6f91;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #ff6f91;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Message */
+.message {
+    margin-top: 25px;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+/* Reminder */
+.reminder {
+    margin-top: 30px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* Glow effect */
+.glow {
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 5px #ff6f91;}
+    to {text-shadow: 0 0 15px #ff6f91;}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="glow">For the days you don’t feel okay 💖</h1>
+<p>Even if I’m not there… I’m still here.</p>
+
+<div class="buttons">
+    <button onclick="show('pain')">🤕 Cramps hurting</button>
+    <button onclick="show('low')">😔 Feeling low</button>
+    <button onclick="show('angry')">😡 Mood swings</button>
+    <button onclick="show('comfort')">🥺 Need comfort</button>
+    <button onclick="show('tired')">😴 No energy</button>
+</div>
+
+<div id="msg" class="message"></div>
+
+<div class="reminder" id="reminder">Take care of yourself 💖</div>
+
+<script>
+const messages = {
+pain: "I know it hurts a lot… please rest. If I was there, I’d take care of you and not let you do anything 💖",
+
+low: "If you’re feeling low… just know this will pass. You’re not alone, I’m always here.",
+
+angry: "It’s okay to feel irritated… you don’t have to control everything. Just be yourself.",
+
+comfort: "Come here… 🫂 If I was there, I’d just sit with you and make sure you feel okay.",
+
+tired: "Don’t do anything today… just rest. You deserve it."
+};
+
+/* Button click message */
+function show(type){
+let m = document.getElementById("msg");
+m.style.opacity = 0;
+
+setTimeout(()=>{
+m.innerText = messages[type];
+m.style.opacity = 1;
+},200);
+}
+
+/* Reminder mode messages */
+const reminders = [
+"Did you drink water? 💧",
+"Please take rest… don’t strain yourself 💖",
+"Have you eaten something? 🍫",
+"You don’t have to do anything today… just relax 💫",
+"I’m here… even if I’m not texting right now 💖"
+];
+
+let r = 0;
+
+/* Auto reminder every 8 seconds */
+setInterval(()=>{
+let box = document.getElementById("reminder");
+box.style.opacity = 0;
+
+setTimeout(()=>{
+box.innerText = reminders[r];
+box.style.opacity = 0.7;
+r = (r + 1) % reminders.length;
+},500);
+},8000);
+
+/* Auto support message (even without clicking) */
+setTimeout(()=>{
+document.getElementById("msg").innerText =
+"Hey… just a small reminder — take care of yourself today 💖";
+document.getElementById("msg").style.opacity = 1;
+},3000);
+</script>
+
+</body>
+</html>
